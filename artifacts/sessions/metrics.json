@@ -1,0 +1,39 @@
+{
+ "M1": {
+  "name": "Частка успішно завершених сценаріїв",
+  "numerator": 26,
+  "denominator": 30,
+  "value": 86.7,
+  "unit": "%"
+ },
+ "M2": {
+  "name": "Середня довжина діалогу",
+  "total_actions": 146,
+  "sessions": 30,
+  "value": 4.87,
+  "unit": "дії",
+  "median": 5.0,
+  "min": 2,
+  "max": 8,
+  "ideal_mean": 4.73,
+  "excess_total": 4,
+  "excess_sessions": 2
+ },
+ "M3": {
+  "name": "Частка нерозпізнаних фраз",
+  "numerator": 3,
+  "denominator": 16,
+  "value": 18.8,
+  "unit": "%",
+  "route_ok": 13,
+  "zones": {
+   "high": 13,
+   "low": 3
+  }
+ },
+ "data_check": {
+  "records": 179,
+  "sessions": 30,
+  "problems": []
+ }
+}

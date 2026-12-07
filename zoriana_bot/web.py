@@ -3,7 +3,7 @@
     .venv/bin/uvicorn zoriana_bot.web:app --port 8000
 
 Змінні середовища: IDLE_SECONDS – пауза до нагадування С17 (типово 600 с, для демо можна 20),
-DATA_DIR – тека для handoffs.jsonl і unrecognized.jsonl (типово ./data),
+DATA_DIR – тека для handoffs.jsonl, unrecognized.jsonl і журналу подій events.jsonl (типово ./data),
 NLU_UNAVAILABLE=1 – замість класифікатора заглушка, яка завжди падає (демо збою сервісу).
 """
 
@@ -16,8 +16,9 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from .analytics import EventLog
 from .controller import Controller, Inbox, Session
 from .nlu.model import IntentClassifier
 from .nlu.stub import FailingClassifier
@@ -27,15 +28,29 @@ STATIC = Path(__file__).parent / "static"
 IDLE_SECONDS = int(os.environ.get("IDLE_SECONDS", "600"))
 
 app = FastAPI(title="Чат-бот zoriana.biz")
-inbox = Inbox(Path(os.environ.get("DATA_DIR", "data")))
+DATA_DIR = Path(os.environ.get("DATA_DIR", "data"))
+inbox = Inbox(DATA_DIR)
+events = EventLog(DATA_DIR / "events.jsonl")
 nlu = FailingClassifier() if os.environ.get("NLU_UNAVAILABLE") == "1" else IntentClassifier.load()
 bot = Controller(nlu, inbox)
 sessions: dict[str, Session] = {}
 
 
+class StartIn(BaseModel):
+    label: str | None = Field(None, max_length=20)  # умовний ідентифікатор тестової сесії
+
+
 class EventIn(BaseModel):
     session_id: str
     event: dict
+
+
+def _handle(session: Session, event: dict):
+    """Хід діалогу із записом у журнал подій (лаба 5)."""
+    before = session.state
+    reply = bot.handle(session, event)
+    events.record(session, event, before, reply)
+    return reply
 
 
 def _payload(session: Session, reply) -> dict:
@@ -57,10 +72,10 @@ def config() -> dict:
 
 
 @app.post("/api/start")
-def start() -> dict:
-    session = Session()
+def start(body: StartIn | None = None) -> dict:
+    session = Session(label=body.label if body else None)
     sessions[session.id] = session
-    return _payload(session, bot.handle(session, {"type": "start"}))
+    return _payload(session, _handle(session, {"type": "start"}))
 
 
 @app.post("/api/event")
@@ -71,7 +86,7 @@ def event(body: EventIn) -> dict:
     event = {k: v for k, v in body.event.items() if k in ("type", "id", "text")}
     if event.get("type") not in ("button", "text", "idle"):
         raise HTTPException(400, "Невідомий тип події")
-    return _payload(session, bot.handle(session, event))
+    return _payload(session, _handle(session, event))
 
 
 @app.get("/inbox", response_class=HTMLResponse)

@@ -46,6 +46,7 @@ class Session:
     resume: str | None = None  # стан, до якого повертають С16 і С17
     pending: NluResult | None = None  # результат класифікатора, який підтверджує С14
     trace: list[tuple[str, str, str]] = field(default_factory=list)  # (з, до, подія) за всю сесію
+    label: str | None = None  # умовний ідентифікатор тестової сесії для журналу подій (лаба 5)
 
     def clear_contacts(self) -> None:
         self.name = self.phone = None

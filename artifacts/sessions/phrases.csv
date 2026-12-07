@@ -1,0 +1,17 @@
+label,text,from,to,zone,confidence,intent,area,fragment,true_intent,true_area,true_fragment,expected_to,second,second_p,fragment_p,route_ok
+V05,"сина щойно затримала поліція, що робити",С1,С8,high,0.98,urgent,,,urgent,,,С8,service,0.007,0.962,True
+V06,"попал в аварию, сейчас забирают права",С1,С2,high,0.562,service,,,urgent,,,С8,urgent,0.317,0.945,False
+V07,"колишній чоловік не платить на дитину, як стягнути борг",С1,С3,high,0.925,service,family,,service,family,,С3,other,0.035,0.963,True
+V08,сколько стоит ведение спора с поставщиком,С1,С4,high,0.915,service,,cost,service,business,cost,С4,other,0.034,0.921,True
+V09,хочу оскаржити податкове повідомлення-рішення,С1,С3,high,0.881,service,state,,service,state,,С3,human,0.052,0.979,True
+V10,можна отримати консультацію по відеозв'язку щодо спадщини?,С1,С4,high,0.749,service,,online,service,civil,online,С4,apply,0.155,0.916,True
+V11,мене звільнили з роботи без жодної причини,С1,С2,high,0.778,service,,,service,,,С2,urgent,0.109,0.977,True
+V12,а скільки коштуватиме справа про розлучення?,С3,С4,high,0.971,service,family,cost,service,family,cost,С4,other,0.012,0.83,True
+V13,"у мене проблема, не знаю з чого почати",С1,С15,low,0.487,unknown,,,unknown,,,С15,service,0.423,0.981,True
+V14,"доброго дня, підкажіть будь ласка",С1,С15,low,0.444,unknown,,,unknown,,,С15,service,0.354,0.946,True
+V14,ну це складно пояснити,С15,С8,low,0.91,unknown,,,unknown,,,С8,service,0.042,0.933,True
+V15,есть один вопрос,С1,С2,high,0.798,service,,,unknown,,,С15,other,0.085,0.861,False
+V16,сусіди зверху вже втретє заливають мою квартиру,С1,С3,high,0.935,service,civil,,service,civil,,С3,human,0.019,0.95,True
+V23,ви працюєте у вихідні дні?,С1,С5,high,0.883,service,,,service,,,С5,other,0.068,0.895,True
+V24,чи можна оплатити послуги частинами?,С1,С4,high,0.947,service,,online,service,,,С5,other,0.021,0.534,False
+V25,а вы выезжаете в другие города?,С1,С5,high,0.904,service,,,service,,,С5,other,0.049,0.652,True

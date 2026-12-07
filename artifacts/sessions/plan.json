@@ -1,0 +1,429 @@
+[
+ {
+  "id": "V01",
+  "scenario": "S1",
+  "title": "Вартість послуг у господарському спорі",
+  "goal": "info",
+  "expected": "К1",
+  "ideal_actions": 4,
+  "ideal_end": "К1",
+  "phrases": []
+ },
+ {
+  "id": "V02",
+  "scenario": "S1",
+  "title": "Заявка з цивільної справи",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 6,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V03",
+  "scenario": "S1",
+  "title": "Заявка без визначеного напряму",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V04",
+  "scenario": "S2",
+  "title": "Термінове кнопками: кримінальне провадження",
+  "goal": "urgent",
+  "expected": "К3",
+  "ideal_actions": 4,
+  "ideal_end": "К3",
+  "phrases": []
+ },
+ {
+  "id": "V05",
+  "scenario": "S2",
+  "title": "Затримання сина, вільний текст",
+  "goal": "urgent",
+  "expected": "К3",
+  "ideal_actions": 3,
+  "ideal_end": "К3",
+  "phrases": [
+   {
+    "text": "сина щойно затримала поліція, що робити",
+    "intent": "urgent",
+    "area": null,
+    "fragment": null,
+    "route": "С8"
+   }
+  ]
+ },
+ {
+  "id": "V06",
+  "scenario": "S2",
+  "title": "ДТП і вилучення прав, вільний текст російською",
+  "goal": "urgent",
+  "expected": "К3",
+  "ideal_actions": 3,
+  "ideal_end": "К3",
+  "phrases": [
+   {
+    "text": "попал в аварию, сейчас забирают права",
+    "intent": "urgent",
+    "area": null,
+    "fragment": null,
+    "route": "С8"
+   }
+  ]
+ },
+ {
+  "id": "V07",
+  "scenario": "S3",
+  "title": "Аліменти, питання вільним текстом",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "колишній чоловік не платить на дитину, як стягнути борг",
+    "intent": "service",
+    "area": "family",
+    "fragment": null,
+    "route": "С3"
+   }
+  ]
+ },
+ {
+  "id": "V08",
+  "scenario": "S3",
+  "title": "Вартість спору з постачальником російською",
+  "goal": "info",
+  "expected": "К1",
+  "ideal_actions": 2,
+  "ideal_end": "К1",
+  "phrases": [
+   {
+    "text": "сколько стоит ведение спора с поставщиком",
+    "intent": "service",
+    "area": "business",
+    "fragment": "cost",
+    "route": "С4"
+   }
+  ]
+ },
+ {
+  "id": "V09",
+  "scenario": "S3",
+  "title": "Оскарження рішення податкової",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "хочу оскаржити податкове повідомлення-рішення",
+    "intent": "service",
+    "area": "state",
+    "fragment": null,
+    "route": "С3"
+   }
+  ]
+ },
+ {
+  "id": "V10",
+  "scenario": "S3",
+  "title": "Онлайн-консультація щодо спадщини",
+  "goal": "info",
+  "expected": "К1",
+  "ideal_actions": 2,
+  "ideal_end": "К1",
+  "phrases": [
+   {
+    "text": "можна отримати консультацію по відеозв'язку щодо спадщини?",
+    "intent": "service",
+    "area": "civil",
+    "fragment": "online",
+    "route": "С4"
+   }
+  ]
+ },
+ {
+  "id": "V11",
+  "scenario": "S3",
+  "title": "Незаконне звільнення",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 6,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "мене звільнили з роботи без жодної причини",
+    "intent": "service",
+    "area": null,
+    "fragment": null,
+    "route": "С2"
+   }
+  ]
+ },
+ {
+  "id": "V12",
+  "scenario": "S3",
+  "title": "Питання про вартість в описі напряму",
+  "goal": "info",
+  "expected": "К1",
+  "ideal_actions": 4,
+  "ideal_end": "К1",
+  "phrases": [
+   {
+    "text": "а скільки коштуватиме справа про розлучення?",
+    "intent": "service",
+    "area": "family",
+    "fragment": "cost",
+    "route": "С4"
+   }
+  ]
+ },
+ {
+  "id": "V13",
+  "scenario": "S4",
+  "title": "Нечіткий запит, напрям з уточнення",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 6,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "у мене проблема, не знаю з чого почати",
+    "intent": "unknown",
+    "area": null,
+    "fragment": null,
+    "route": "С15"
+   }
+  ]
+ },
+ {
+  "id": "V14",
+  "scenario": "S4",
+  "title": "Два нечіткі повідомлення поспіль",
+  "goal": "lawyer",
+  "expected": "К2",
+  "ideal_actions": 4,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "доброго дня, підкажіть будь ласка",
+    "intent": "unknown",
+    "area": null,
+    "fragment": null,
+    "route": "С15"
+   },
+   {
+    "text": "ну це складно пояснити",
+    "intent": "unknown",
+    "area": null,
+    "fragment": null,
+    "route": "С8"
+   }
+  ]
+ },
+ {
+  "id": "V15",
+  "scenario": "S4",
+  "title": "Нечіткий запит російською, адвокат з уточнення",
+  "goal": "lawyer",
+  "expected": "К2",
+  "ideal_actions": 4,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "есть один вопрос",
+    "intent": "unknown",
+    "area": null,
+    "fragment": null,
+    "route": "С15"
+   }
+  ]
+ },
+ {
+  "id": "V16",
+  "scenario": "S4",
+  "title": "Сусіди заливають квартиру",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "сусіди зверху вже втретє заливають мою квартиру",
+    "intent": "service",
+    "area": "civil",
+    "fragment": null,
+    "route": "С3"
+   }
+  ]
+ },
+ {
+  "id": "V17",
+  "scenario": "S5",
+  "title": "Неповний номер телефону",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V18",
+  "scenario": "S5",
+  "title": "Дві помилки в номері, допомога з телефоном",
+  "goal": "lawyer",
+  "expected": "К2",
+  "ideal_actions": 6,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V19",
+  "scenario": "S5",
+  "title": "Ім’я цифрами",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V20",
+  "scenario": "S6",
+  "title": "Помилковий напрям, \"Назад\"",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 8,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V21",
+  "scenario": "S6",
+  "title": "\"Головне меню\" під час заявки і продовження",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 6,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V22",
+  "scenario": "S6",
+  "title": "Вихід із заявки в меню і закриття чату",
+  "goal": "leave",
+  "expected": "–",
+  "ideal_actions": 6,
+  "ideal_end": "С1",
+  "phrases": []
+ },
+ {
+  "id": "V23",
+  "scenario": "S7",
+  "title": "Робота у вихідні",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "ви працюєте у вихідні дні?",
+    "intent": "service",
+    "area": null,
+    "fragment": null,
+    "route": "С5"
+   }
+  ]
+ },
+ {
+  "id": "V24",
+  "scenario": "S7",
+  "title": "Оплата частинами",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "чи можна оплатити послуги частинами?",
+    "intent": "service",
+    "area": null,
+    "fragment": null,
+    "route": "С5"
+   }
+  ]
+ },
+ {
+  "id": "V25",
+  "scenario": "S7",
+  "title": "Виїзд в інші міста, російською",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 5,
+  "ideal_end": "К2",
+  "phrases": [
+   {
+    "text": "а вы выезжаете в другие города?",
+    "intent": "service",
+    "area": null,
+    "fragment": null,
+    "route": "С5"
+   }
+  ]
+ },
+ {
+  "id": "V26",
+  "scenario": "S8",
+  "title": "Відмова від згоди і завершення",
+  "goal": "refuse",
+  "expected": "К4",
+  "ideal_actions": 5,
+  "ideal_end": "К4",
+  "phrases": []
+ },
+ {
+  "id": "V27",
+  "scenario": "S8",
+  "title": "Відмова, повернення до згоди і передача",
+  "goal": "apply",
+  "expected": "К2",
+  "ideal_actions": 6,
+  "ideal_end": "К2",
+  "phrases": []
+ },
+ {
+  "id": "V28",
+  "scenario": "S8",
+  "title": "Відмова, вихід у меню і закриття чату",
+  "goal": "leave",
+  "expected": "–",
+  "ideal_actions": 5,
+  "ideal_end": "С1",
+  "phrases": []
+ },
+ {
+  "id": "V29",
+  "scenario": "Н",
+  "title": "Пауза і продовження",
+  "goal": "info",
+  "expected": "К1",
+  "ideal_actions": 5,
+  "ideal_end": "К1",
+  "phrases": []
+ },
+ {
+  "id": "V30",
+  "scenario": "Н",
+  "title": "Дві паузи поспіль",
+  "goal": "leave",
+  "expected": "К5",
+  "ideal_actions": 2,
+  "ideal_end": "К5",
+  "phrases": []
+ }
+]
